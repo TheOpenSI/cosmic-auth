@@ -27,7 +27,7 @@ services:
       - cosmic-backend
 
   auth:
-    container_name: cosmic-keycloak-fastapi
+    container_name: cosmic-auth-fastapi
     restart: unless-stopped
     depends_on:
       keycloak:
@@ -44,10 +44,19 @@ services:
         source: cosmic-auth-fastapi-venv
         target: /app/.venv
     ports:
-      - name: cosmic-keycloak-fastapi
+      - name: cosmic-auth-fastapi
         target: 8081
         host_ip: 127.0.0.1
         published: "8081"
+        protocol: tcp
+        app_protocol: http
+        mode: host
+      # NOTE:
+      # For using debugger during development. Remove this during production.
+      - name: cosmic-auth-debugpy
+        target: 5678
+        host_ip: 127.0.0.1
+        published: "5678"
         protocol: tcp
         app_protocol: http
         mode: host
