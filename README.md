@@ -30,6 +30,7 @@ cosmic-auth/
 │   ├── dockerfiles/        # Dockerfile for each services defined in Docker Compose file
 │   ├── keycloak/           # Keycloak realm export (baked into the Keycloak image, imported on first start)
 │   └── secrets/            # Secure storage for the Keycloak credentials + the RS256 session key-pair
+├── docs/                   # Repository conventions and the debug session guide
 ├── examples/               # Template files and default values for rapid environment setup
 ├── .dockerignore           # Files excluded from Docker builds
 ├── .gitattributes          # Git configuration for path attributes
@@ -407,6 +408,11 @@ SESSION_MAX_AGE=900
 SESSION_REFRESH_TOKEN_MAX_AGE=86400
 SESSION_OAUTH_COOKIE=cosmic_oauth_session
 ```
+
+---
+# Debugging
+
+This repository supports a `debugpy` debug session from VS Code. Uncomment the `Debugging` block in `cores/apis.py`, start the containers, and attach with the **Attach `debugpy` to CoSMIC Docker container** launch configuration. See the [debug session guide](docs/DEBUG.md) for the full walkthrough.
 
 ---
 # Conventions
