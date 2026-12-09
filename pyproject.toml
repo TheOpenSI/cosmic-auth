@@ -20,3 +20,8 @@ dependencies = [
     # NOTE: Imported directly by cores/configs.py to read the env files.
     "python-dotenv>=1.2.2",
 ]
+
+[dependency-groups]
+dev = [
+    "debugpy>=1.8.20",
+]
