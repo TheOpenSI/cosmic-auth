@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Attach `debugpy` to CoSMIC Docker container",
+      "name": "Attach `debugpy` to CoSMIC Docker container (`cosmic-auth`)",
       "type": "python",
       "request": "attach",
       "connect": {
@@ -40,8 +40,8 @@
     {
       "id": "debugPort",
       "type": "promptString",
-      "description": "cosmic-auth debugpy host port (COSMIC_AUTH_DEBUG_PORT)",
-      "default": "5678"
+      "description": "`cosmic-auth` debugging port (COSMIC_AUTH_DEBUG_PORT)",
+      "default": "5680"
     }
   ]
 }
