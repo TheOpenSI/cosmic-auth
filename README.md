@@ -417,4 +417,4 @@ This repository supports a `debugpy` debug session from VS Code. Uncomment the `
 ---
 # Conventions
 
-This repository follows the shared [EditorConfig conventions](docs/conventions/EDITORCONFIG.md). See the [live documentation](https://github.com/TheOpenSI/cosmic-docs/blob/main/docs/06-development/editorconfig.md) for the rules and editor setup.
+This repository follows the shared [EditorConfig conventions](docs/conventions/EDITORCONFIG.md) and [Git commit conventions](docs/conventions/GIT.md). See the [live documentation](https://github.com/TheOpenSI/cosmic-docs/blob/main/docs/06-development/editorconfig.md) for the rules and editor setup.
