@@ -1,31 +1,40 @@
 import format from '@commitlint/format';
-import type { Formatter } from '@commitlint/types';
+import type { FormatOptions, FormattableReport, Formatter } from '@commitlint/types';
 
-const messages: Record<string, string> = {
+const friendlyMessages: Record<string, string> = {
     'type-enum':
-        'type must be one of: build, chore, ci, docs, feat, fix, init, perf, refactor, revert, style, test',
-    'type-empty': 'start the commit with a type, e.g. feat: add login',
+        'Use one of the allowed commit types: build, chore, ci, docs, feat, fix, init, perf, refactor, revert, style or test.',
+    'type-empty':
+        'Add a commit type before the description, for example "feat: add login".',
     'subject-empty':
-        'add a description: start with a type (e.g. feat: add login) or use the merged-commit format <JIRA ticket title> [COSMIC-NNN] (#PR)',
-    'subject-case': 'keep the description lowercase, e.g. feat: add login',
-    'subject-full-stop': 'do not end the description with a period',
-    'scope-case': 'keep the scope lowercase',
-    'body-leading-blank': 'leave a blank line before the commit body',
-    'footer-leading-blank': 'leave a blank line before commit footers',
+        'Add a description by starting with a type (for example "feat: add login") or use the merged-commit format "<JIRA ticket title> [COSMIC-NNN] (#PR)".',
+    'subject-case':
+        'Start the description in lowercase, for example "feat: add login".',
+    'subject-full-stop':
+        'Remove the trailing period from the description.',
+    'scope-case':
+        'Use a lowercase scope, for example "feat(api): add login".',
+    'body-leading-blank':
+        'Add a blank line between the description and the body.',
+    'footer-leading-blank':
+        'Add a blank line between the body and the footers.',
 };
 
-const formatter: Formatter = (report, options) => {
-    for (const result of report.results ?? []) {
-        for (const problem of [...(result.errors ?? []), ...(result.warnings ?? [])]) {
-            problem.message = messages[problem.name] ?? problem.message;
-        }
-    }
-    const output = format(report, options);
-    const hasProblems = (report.results ?? []).some(
-        (result) => (result.errors?.length ?? 0) + (result.warnings?.length ?? 0) > 0,
-    );
-    return hasProblems
-        ? `${output}\nSee docs/conventions/GIT.md for the full commit message convention.`
+const formatter: Formatter = (report: FormattableReport = {}, options: FormatOptions = {}) => {
+    const results = report.results?.map((result) => ({
+        ...result,
+        errors: result.errors?.map((error) => ({
+            ...error,
+            message: friendlyMessages[error.name] ?? error.message,
+        })),
+        warnings: result.warnings?.map((warning) => ({
+            ...warning,
+            message: friendlyMessages[warning.name] ?? warning.message,
+        })),
+    }));
+    const output = format({ ...report, results }, options);
+    return output
+        ? `${output}\n\nSee docs/conventions/GIT.md for the Git commit conventions.`
         : output;
 };
 
