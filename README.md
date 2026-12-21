@@ -36,7 +36,7 @@ cosmic-auth/
 ├── .gitattributes          # Git configuration for path attributes
 ├── .gitignore              # Files excluded from version control
 ├── .python-version         # Pinned Python version for the project (beneficial to `uv` only)
-├── CONTRIBUTING            # Guidelines for project contributors
+├── CONTRIBUTING.md         # Guidelines for project contributors
 ├── LICENSE                 # Project licensing information (MIT)
 ├── README.md               # This's what you're seeing right now
 ├── __init__.py             # Package initialisation (mainly for relative import usages)
