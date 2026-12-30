@@ -1,0 +1,34 @@
+name: Dependabot auto-merge
+
+on:
+  pull_request_target:
+    types: [opened, reopened]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+  vulnerability-alerts: read
+
+jobs:
+  dependabot:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'TheOpenSI/cosmic-auth'
+    steps:
+      - name: Fetch Dependabot metadata
+        id: dependabot-metadata
+        uses: dependabot/fetch-metadata@v3
+      - name: Auto-merge critical security updates
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          DEPENDENCY_NAMES: ${{ steps.dependabot-metadata.outputs.dependency-names }}
+        run: |
+          critical="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/dependabot/alerts?state=open" \
+            --jq '.[] | select(.security_advisory.severity == "critical") | .dependency.package.name' | tr '[:upper:]' '[:lower:]' | sort -u)"
+          for name in $(echo "$DEPENDENCY_NAMES" | tr ',' ' ' | tr '[:upper:]' '[:lower:]'); do
+            if grep -Fxq "$name" <<< "$critical"; then
+              gh pr merge --auto --rebase "$PR_URL"
+              exit 0
+            fi
+          done
